@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
@@ -17,6 +17,44 @@ import {
 import './App.css'
 
 gsap.registerPlugin(ScrollTrigger)
+
+const nexoraTeam = [
+  {
+    name: 'Jay Sharma',
+    role: 'Co-Founder',
+    intro: 'Personal introduction — add an accurate introduction for Jay here.',
+    responsibilities: 'Add Jay’s Nexora responsibilities here.',
+    work: 'Add Jay’s work and contributions at Nexora here.',
+  },
+  {
+    name: 'M. Mustafa',
+    role: 'AI and Frontend Development',
+    intro: 'Personal introduction — add an accurate introduction for Mustafa here.',
+    responsibilities: 'Add Mustafa’s Nexora responsibilities here.',
+    work: 'Add Mustafa’s AI and frontend work and contributions at Nexora here.',
+  },
+  {
+    name: 'Priya Ingale',
+    role: 'Backend Engineer',
+    intro: 'Personal introduction — add an accurate introduction for Priya here.',
+    responsibilities: 'Add Priya’s Nexora responsibilities here.',
+    work: 'Add Priya’s backend work and contributions at Nexora here.',
+  },
+  {
+    name: 'Isha Sarda',
+    role: 'Operations Manager',
+    intro: 'Personal introduction — add an accurate introduction for Isha here.',
+    responsibilities: 'Add Isha’s Nexora responsibilities here.',
+    work: 'Add Isha’s operations work and contributions at Nexora here.',
+  },
+  {
+    name: 'Rakesh Shah',
+    role: 'Core Team',
+    intro: 'Personal introduction — add an accurate introduction for Rakesh here.',
+    responsibilities: 'Add Rakesh’s Nexora responsibilities here.',
+    work: 'Add Rakesh’s work and contributions at Nexora here.',
+  },
+]
 
 const projects = [
   { title: 'Student Management System', tech: 'C++', index: '01', detail: 'A C++ system focused on organizing student information and management workflows.' },
@@ -44,6 +82,7 @@ function App() {
   const [intro, setIntro] = useState(true)
   const [menuOpen, setMenuOpen] = useState(false)
   const [expanded, setExpanded] = useState<number | null>(null)
+  const [selectedTeam, setSelectedTeam] = useState<number | null>(null)
   const [submitted, setSubmitted] = useState(false)
   const cursorRef = useRef<HTMLDivElement>(null)
   const cursorLabelRef = useRef<HTMLSpanElement>(null)
@@ -106,6 +145,20 @@ function App() {
     const timer = window.setTimeout(() => setIntro(false), 2600)
     return () => window.clearTimeout(timer)
   }, [intro])
+
+  useEffect(() => {
+    if (selectedTeam === null) return
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSelectedTeam(null)
+    }
+    window.addEventListener('keydown', closeOnEscape)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', closeOnEscape)
+    }
+  }, [selectedTeam])
 
   const scrollTo = (id: string) => {
     document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' })
@@ -261,14 +314,109 @@ function App() {
             </div>
           </div>
           <div className="team" data-reveal>
-            <p>The team</p>
-            <div>{[
-              ['Jay Sharma', 'Co-Founder'], ['M. Mustafa', 'AI and Frontend Development'],
-              ['Priya Ingale', 'Backend Engineer'], ['Isha Sarda', 'Operations Manager'], ['Rakesh Shah', 'Core Team'],
-            ].map(([name, role], index) => (
-              <article key={name}><span>0{index + 1}</span><h4>{name}</h4><p>{role}</p></article>
-            ))}</div>
+            <p>The People Behind Nexora</p>
+            <div className="team-grid">
+              {nexoraTeam.map((member, index) => (
+                <motion.button
+                  type="button"
+                  className={`team-card team-card-${index + 1}`}
+                  key={member.name}
+                  onClick={() => setSelectedTeam(index)}
+                  aria-label={`Open profile for ${member.name}, ${member.role}`}
+                  whileHover={{ y: -8, rotateX: -2, rotateY: index % 2 === 0 ? 3 : -3 }}
+                  transition={{ type: 'spring', stiffness: 260, damping: 22 }}
+                  onMouseMove={(event) => {
+                    const rect = event.currentTarget.getBoundingClientRect()
+                    event.currentTarget.style.setProperty('--mx', `${event.clientX - rect.left}px`)
+                    event.currentTarget.style.setProperty('--my', `${event.clientY - rect.top}px`)
+                  }}
+                  data-cursor="PROFILE"
+                >
+                  <span>0{index + 1}</span>
+                  <div className="team-card-orb"><i /><b>{member.name.split(' ').map((part) => part[0]).join('')}</b></div>
+                  <h4>{member.name}</h4>
+                  <p>{member.role}</p>
+                  <i className="team-card-arrow"><ArrowUpRight /></i>
+                </motion.button>
+              ))}
+            </div>
           </div>
+          <AnimatePresence>
+            {selectedTeam !== null && (
+              <motion.div
+                className="team-profile-backdrop"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.28 }}
+                onMouseDown={(event) => {
+                  if (event.target === event.currentTarget) setSelectedTeam(null)
+                }}
+              >
+                <motion.article
+                  className={`team-profile team-profile-${selectedTeam + 1}`}
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label={`${nexoraTeam[selectedTeam].name} profile`}
+                  initial={{ opacity: 0, y: 40, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 24, scale: 0.98 }}
+                  transition={{ type: 'spring', stiffness: 210, damping: 24 }}
+                >
+                  <div className="team-profile-glow" />
+                  <button className="team-profile-close" type="button" onClick={() => setSelectedTeam(null)} aria-label="Close profile">
+                    <X />
+                  </button>
+                  <div className="team-profile-top">
+                    <motion.div
+                      className="team-profile-monogram"
+                      initial={{ scale: 0.7, rotate: -8, opacity: 0 }}
+                      animate={{ scale: 1, rotate: 0, opacity: 1 }}
+                      transition={{ delay: 0.12, type: 'spring', stiffness: 180 }}
+                    >
+                      {nexoraTeam[selectedTeam].name.split(' ').map((part) => part[0]).join('')}
+                    </motion.div>
+                    <motion.div initial={{ y: 18, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.16 }}>
+                      <span>0{selectedTeam + 1} / Nexora Team</span>
+                      <h3>{nexoraTeam[selectedTeam].name}</h3>
+                      <p>{nexoraTeam[selectedTeam].role}</p>
+                    </motion.div>
+                  </div>
+                  <div className="team-profile-content">
+                    {[
+                      ['Personal introduction', nexoraTeam[selectedTeam].intro],
+                      ['Role at Nexora', nexoraTeam[selectedTeam].role],
+                      ['Responsibilities', nexoraTeam[selectedTeam].responsibilities],
+                      ['Work & contributions', nexoraTeam[selectedTeam].work],
+                    ].map(([label, text], index) => (
+                      <motion.section
+                        key={label}
+                        initial={{ y: 20, opacity: 0 }}
+                        animate={{ y: 0, opacity: 1 }}
+                        transition={{ delay: 0.22 + index * 0.07 }}
+                      >
+                        <span>{label}</span>
+                        <p>{text}</p>
+                      </motion.section>
+                    ))}
+                  </div>
+                  <div className="team-profile-switcher" aria-label="Team member profiles">
+                    {nexoraTeam.map((member, index) => (
+                      <button
+                        type="button"
+                        key={member.name}
+                        className={selectedTeam === index ? 'active' : ''}
+                        onClick={() => selectedTeam === index ? setSelectedTeam(null) : setSelectedTeam(index)}
+                        aria-label={`${selectedTeam === index ? 'Close' : 'Open'} profile for ${member.name}`}
+                      >
+                        <span>0{index + 1}</span>{member.name}
+                      </button>
+                    ))}
+                  </div>
+                </motion.article>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </section>
 
         <section className="work section" id="work">
