@@ -164,6 +164,9 @@
 .team-profile-content section:nth-last-child(-n+2) { border-bottom:0; }
 .team-profile-content section>span { color:#76849d;font:9px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.11em; }
 .team-profile-content section p { max-width:430px;margin:10px 0 0;color:#c4c8cf;font-size:13px;line-height:1.65; }
+.team-profile-responsibilities { list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px }
+.team-profile-responsibilities li { position:relative;padding-left:14px;color:#c4c8cf;font-size:12px;line-height:1.55 }
+.team-profile-responsibilities li::before { content:'';position:absolute;left:0;top:.65em;width:5px;height:5px;border-radius:50%;background:#91a2ee;box-shadow:0 0 10px rgba(145,162,238,.5) }
 .team-profile-switcher { position:relative;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line); }
 .team-profile-switcher button { min-height:56px;border:0;border-right:1px solid var(--line);background:transparent;color:#7d8490;font:9px 'DM Mono',monospace;text-align:left;padding:8px 10px;transition:.25s; }
 .team-profile-switcher button:last-child { border-right:0; }.team-profile-switcher button span{display:block;margin-bottom:5px;color:#596171;font-size:8px}.team-profile-switcher button.active,.team-profile-switcher button:hover{background:rgba(139,158,220,.1);color:#dce3f7}

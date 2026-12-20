@@ -22,37 +22,37 @@ const nexoraTeam = [
   {
     name: 'Jay Sharma',
     role: 'Co-Founder',
-    intro: 'Personal introduction — add an accurate introduction for Jay here.',
-    responsibilities: 'Add Jay’s Nexora responsibilities here.',
-    work: 'Add Jay’s work and contributions at Nexora here.',
+    intro: "Meet Jay Sharma, Co-Founder of Nexora. As a key part of the founding team, Jay contributes to shaping the startup's direction and bringing its vision to life. His involvement supports the development and growth of Nexora as it works towards building a technology-driven academic support ecosystem.",
+    responsibilities: ['Co-founding and strategic development.', 'Supporting the overall startup vision.', 'Contributing to business and product decisions.', 'Collaborating on organisational development.', 'Supporting the growth and direction of Nexora.'],
+    work: 'Contributes to Nexora’s founding direction, strategic development, and organisational growth.',
   },
   {
     name: 'M. Mustafa',
-    role: 'AI and Frontend Development',
-    intro: 'Personal introduction — add an accurate introduction for Mustafa here.',
-    responsibilities: 'Add Mustafa’s Nexora responsibilities here.',
-    work: 'Add Mustafa’s AI and frontend work and contributions at Nexora here.',
+    role: 'AI & Frontend Lead',
+    intro: "Meet M. Mustafa, the technical mind behind Nexora's AI and frontend development. He focuses on transforming product ideas into functional digital experiences, working across intelligent systems and user-facing interfaces to shape how students interact with the platform.",
+    responsibilities: ['AI feature development.', 'Frontend architecture and implementation.', 'Interactive user interface development.', 'AI integration into the Nexora platform.', 'Improving the student-facing digital experience.', 'Technical collaboration on product development.'],
+    work: 'Develops Nexora’s AI features and frontend experience, including interface implementation and AI integration.',
   },
   {
     name: 'Priya Ingale',
     role: 'Backend Engineer',
-    intro: 'Personal introduction — add an accurate introduction for Priya here.',
-    responsibilities: 'Add Priya’s Nexora responsibilities here.',
-    work: 'Add Priya’s backend work and contributions at Nexora here.',
+    intro: 'Meet Priya Ingale, Backend Engineer at Nexora. She works on the technical foundation that supports the platform, focusing on backend development and the systems responsible for making the platform’s functionality work reliably.',
+    responsibilities: ['Backend development.', 'Server-side functionality.', 'API and application integration.', 'Database-related development.', 'Supporting platform architecture.', 'Backend collaboration with the frontend and AI development work.'],
+    work: 'Builds and supports Nexora’s server-side systems, integrations, database functionality, and platform architecture.',
   },
   {
     name: 'Isha Sarda',
     role: 'Operations Manager',
-    intro: 'Personal introduction — add an accurate introduction for Isha here.',
-    responsibilities: 'Add Isha’s Nexora responsibilities here.',
-    work: 'Add Isha’s operations work and contributions at Nexora here.',
+    intro: 'Meet Isha Sarda, Operations Manager at Nexora. She contributes to the organisational side of the initiative, helping coordinate activities, maintain structured workflows, and support smooth collaboration across the team.',
+    responsibilities: ['Operational coordination.', 'Team organisation.', 'Workflow management.', 'Supporting internal communication.', 'Coordinating organisational activities.', 'Helping maintain operational efficiency.'],
+    work: 'Coordinates Nexora’s team activities, workflows, internal communication, and organisational operations.',
   },
   {
     name: 'Rakesh Shah',
-    role: 'Core Team',
-    intro: 'Personal introduction — add an accurate introduction for Rakesh here.',
-    responsibilities: 'Add Rakesh’s Nexora responsibilities here.',
-    work: 'Add Rakesh’s work and contributions at Nexora here.',
+    role: 'Onboarding & Community Manager',
+    intro: 'Meet Rakesh Shah, Onboarding & Community Manager at Nexora. He is associated with the student-facing and community side of the initiative, helping shape the experience through which students connect with Nexora and become part of its learning ecosystem.',
+    responsibilities: ['Student onboarding coordination.', 'Community engagement.', 'Supporting student communication.', 'Helping create a welcoming onboarding experience.', 'Supporting community development.', 'Contributing to student engagement initiatives.'],
+    work: 'Supports Nexora’s student onboarding, community engagement, communication, and engagement initiatives.',
   },
 ]
 
@@ -337,13 +337,14 @@ function App() {
             </div>
           </div>
           <div className="team" data-reveal>
-            <p>The People Behind Nexora</p>
+            <p>THE PEOPLE BEHIND NEXORA</p>
             <div className="team-grid">
               {nexoraTeam.map((member, index) => (
                 <motion.button
                   type="button"
                   className={`team-card team-card-${index + 1}`}
                   key={member.name}
+                  layoutId={`nexora-team-profile-${index}`}
                   onClick={() => setSelectedTeam(index)}
                   aria-label={`Open profile for ${member.name}, ${member.role}`}
                   whileHover={{ y: -8, rotateX: -2, rotateY: index % 2 === 0 ? 3 : -3 }}
@@ -378,6 +379,7 @@ function App() {
               >
                 <motion.article
                   className={`team-profile team-profile-${selectedTeam + 1}`}
+                  layoutId={`nexora-team-profile-${selectedTeam}`}
                   role="dialog"
                   aria-modal="true"
                   aria-label={`${nexoraTeam[selectedTeam].name} profile`}
@@ -406,12 +408,12 @@ function App() {
                     </motion.div>
                   </div>
                   <div className="team-profile-content">
-                    {[
+                    {([
                       ['Personal introduction', nexoraTeam[selectedTeam].intro],
                       ['Role at Nexora', nexoraTeam[selectedTeam].role],
                       ['Responsibilities', nexoraTeam[selectedTeam].responsibilities],
                       ['Work & contributions', nexoraTeam[selectedTeam].work],
-                    ].map(([label, text], index) => (
+                    ] as [string, string | string[]][]).map(([label, text], index) => (
                       <motion.section
                         key={label}
                         initial={{ y: 20, opacity: 0 }}
@@ -419,7 +421,22 @@ function App() {
                         transition={{ delay: 0.22 + index * 0.07 }}
                       >
                         <span>{label}</span>
-                        <p>{text}</p>
+                        {Array.isArray(text) ? (
+                          <ul className="team-profile-responsibilities">
+                            {text.map((item, responsibilityIndex) => (
+                              <motion.li
+                                key={item}
+                                initial={{ x: 12, opacity: 0 }}
+                                animate={{ x: 0, opacity: 1 }}
+                                transition={{ delay: 0.42 + responsibilityIndex * 0.055 }}
+                              >
+                                {item}
+                              </motion.li>
+                            ))}
+                          </ul>
+                        ) : (
+                          <p>{text}</p>
+                        )}
                       </motion.section>
                     ))}
                   </div>
