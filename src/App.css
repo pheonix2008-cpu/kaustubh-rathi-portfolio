@@ -406,7 +406,51 @@
 .beyond-copy h2,
 .skills h2,
 .contact h2 {
-  line-height: 1;
+  line-height: 1.08;
+}
+
+.hero h1,
+.about h2,
+.journey-card h3,
+.exp-title,
+.nexora-copy h3,
+.nexora-brand h2,
+.team-profile-top h3,
+.team-card h4,
+.project-meta h3,
+.beyond-copy h2,
+.skills h2,
+.philosophy h2,
+.contact h2 {
+  font-family: 'Manrope', sans-serif;
+  letter-spacing: -.055em;
+  font-kerning: normal;
+  font-feature-settings: 'liga' 1, 'kern' 1;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  padding-block: .06em;
+}
+
+.hero h1 { line-height: .94; }
+.about h2 { line-height: 1.02; }
+.journey-card h3 { line-height: 1.16; }
+.nexora-copy h3 { line-height: 1.04; }
+.team-profile-top h3 { line-height: 1.02; }
+.project-meta h3 { line-height: 1.12; }
+.beyond-copy h2 { line-height: .9; }
+.skills h2 { line-height: 1.02; }
+.philosophy h2 { line-height: 1.04; }
+.contact h2 { line-height: 1.02; }
+
+.about h2 em,
+.beyond-copy h2 em,
+.skills h2 em,
+.philosophy h2 em,
+.contact h2 em {
+  display: inline-block;
+  padding-inline: .02em;
+  line-height: 1.08;
+  margin-block: -.04em;
 }
 
 @keyframes introOutlinePulse {
@@ -435,6 +479,7 @@
 
 @media (max-width: 520px) {
   .intro-name{font-size:clamp(42px,13vw,56px);width:94%;line-height:1;letter-spacing:-.025em}.intro-name-line{height:1em}.intro-topline{left:20px;right:20px}.intro-topline span:last-child{display:none}.skip{right:20px}.intro-orb{width:82vw;right:-20vw;top:20%}.intro-caption{left:20px;right:20px;bottom:7%;display:block}.intro-caption p{margin-top:12px;text-align:left;font-size:8px}.intro-coordinate{top:14%;bottom:14%}.hero h1{width:100%;font-size:clamp(54px,17vw,64px);line-height:.9;letter-spacing:-.025em}.hero h1 span:last-child{margin-left:8vw;padding-right:.1em}.hero-bottom p{font-size:13px}.identity-orb{width:280px;right:-85px}.hero-actions{gap:8px}.text-button{margin-right:12px}
+  .hero h1{line-height:1.02;letter-spacing:-.04em}
   .about h2{font-size:47px}.journey-card{min-width:245px}.nexora-heading h2{font-size:58px}.nexora-heading{display:block}.nexora-copy h3{font-size:44px}.dashboard{height:340px}.dashboard-body{grid-template-columns:42px 1fr}.dash-main h4{font-size:18px}.dash-grid>div{padding:12px}.dash-panel{height:110px}.dash-chart{height:65px}.team>div{grid-template-columns:1fr}.team article{min-height:110px}.team article h4{margin-top:28px}
   .nexora-brand img{width:88vw}.beyond-copy h2{font-size:60px}.skills h2{font-size:50px}.skill-cloud span{font-size:9px;padding:9px 11px}.desk-note{display:none}.code-window{height:330px}.terminal-window{width:calc(100% - 40px)}.desk-stage{min-height:610px}.philosophy h2{font-size:43px}.contact h2{font-size:54px}.contact{min-height:820px}.contact footer{flex-wrap:wrap}.footer-mark{font-size:130px}
   .team-grid{grid-template-columns:1fr}.team-card{min-height:175px}.team-card:last-child{grid-column:auto}.team-profile-close{right:12px;top:12px;width:40px;height:40px}.team-profile-top{grid-template-columns:78px 1fr;padding:32px 18px 22px;gap:14px}.team-profile-monogram{width:72px;height:72px;font-size:20px}.team-profile-top h3{font-size:29px}.team-profile-top p{font-size:8px}.team-profile-content{padding:12px 18px 18px}.team-profile-content section{padding:14px 0}.team-profile-content section p{font-size:12px}.team-profile-switcher button{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:8px 5px;font-size:7px}
