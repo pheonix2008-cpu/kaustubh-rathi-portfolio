@@ -142,7 +142,7 @@ function App() {
 
   useEffect(() => {
     if (!intro) return
-    const timer = window.setTimeout(() => setIntro(false), 5200)
+    const timer = window.setTimeout(() => setIntro(false), 6200)
     return () => window.clearTimeout(timer)
   }, [intro])
 
@@ -183,6 +183,24 @@ function App() {
           </motion.div>
           <button className="skip" onClick={() => setIntro(false)} aria-label="Skip introduction">Skip <span /></button>
           <div className="intro-grid" />
+          <motion.div
+            className="intro-coordinate intro-coordinate-left"
+            initial={{ scaleY: 0 }}
+            animate={{ scaleY: 1 }}
+            transition={{ delay: 0.5, duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+          />
+          <motion.div
+            className="intro-coordinate intro-coordinate-right"
+            initial={{ scaleY: 0 }}
+            animate={{ scaleY: 1 }}
+            transition={{ delay: 0.7, duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+          />
+          <motion.div
+            className="intro-scan"
+            initial={{ y: '-100%' }}
+            animate={{ y: '1100%' }}
+            transition={{ delay: 0.9, duration: 3.8, ease: [0.65, 0, 0.35, 1] }}
+          />
           <div className="intro-orb" aria-hidden="true">
             <motion.div className="intro-orb-core" initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 0.15, duration: 1.1, ease: [0.16, 1, 0.3, 1] }}>KR</motion.div>
             <motion.div className="intro-orb-ring ring-one" initial={{ scale: 0.4, opacity: 0, rotate: 20 }} animate={{ scale: 1, opacity: 1, rotate: 380 }} transition={{ delay: 0.25, duration: 2.8, ease: 'easeOut' }} />
