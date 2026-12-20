@@ -275,8 +275,24 @@ function App() {
           <div className="section-label" data-reveal><span>05</span> Project lab</div>
           <div className="projects">
             {projects.map((project, index) => (
-              <motion.article className="project-card" key={project.title} whileHover={{ scale: 0.985 }} data-cursor="EXPAND">
-                <button className="project-inner" onClick={() => setExpanded(expanded === index + 10 ? null : index + 10)} aria-expanded={expanded === index + 10}>
+              <motion.article
+                className={`project-card${project.title === 'Nexora' ? ' nexora-project' : ''}`}
+                key={project.title}
+                whileHover={{ y: -8, scale: 0.985 }}
+                transition={{ type: 'spring', stiffness: 220, damping: 24 }}
+                data-cursor={project.title === 'Nexora' ? 'VISIT' : 'EXPAND'}
+              >
+                <button
+                  className="project-inner"
+                  onClick={() => {
+                    if (project.title === 'Nexora') {
+                      window.open('https://nexoraedu.live', '_blank', 'noopener,noreferrer')
+                    } else {
+                      setExpanded(expanded === index + 10 ? null : index + 10)
+                    }
+                  }}
+                  aria-expanded={project.title === 'Nexora' ? undefined : expanded === index + 10}
+                >
                   <span className="project-index">{project.index}</span>
                   <div className="project-orbit"><div /><span /></div>
                   <div className="project-meta"><span>{project.tech}</span><h3>{project.title}</h3></div>
