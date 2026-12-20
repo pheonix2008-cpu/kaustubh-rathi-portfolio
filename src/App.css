@@ -83,6 +83,8 @@
 .nexora-noise { position:absolute; inset:0; opacity:.16; background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1px); background-size:4px 4px; mask-image:linear-gradient(to bottom,transparent,black 30%,transparent); }
 .nexora-heading { position:relative; display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:54px; }
 .nexora-heading small { color:#8c94a2; font:10px 'DM Mono',monospace; letter-spacing:.15em; }
+.nexora-brand { display: flex; flex-direction: column; align-items: flex-start; }
+.nexora-brand img { width: min(720px, 63vw); height: auto; margin-top: 18px; filter: drop-shadow(0 14px 28px rgba(0,0,0,.22)); }
 .nexora-heading h2 { margin:4px 0 0; font:600 clamp(74px,11vw,155px)/.8 'Syne',sans-serif; letter-spacing:-.08em; }
 .visit-link { display:flex; align-items:center; gap:16px; margin-bottom:10px; padding:14px 18px; border:1px solid #424750; border-radius:40px; font:11px 'DM Mono',monospace; text-transform:uppercase; }
 .nexora-showcase { position:relative; display:grid; grid-template-columns:.72fr 1.28fr; gap:6vw; align-items:center; }
@@ -205,7 +207,7 @@
   .about-layout,.skills-layout,.nexora-showcase,.beyond-layout,.contact-layout{grid-template-columns:1fr}.about{min-height:0}.about h2{font-size:clamp(48px,15vw,72px)}.about-copy{padding-top:20px}
   .journey-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.journey-card{min-width:260px;min-height:380px;scroll-snap-align:start}
   .experience-toggle{grid-template-columns:90px 1fr 42px;min-height:110px}.exp-title{font-size:22px}.exp-details{padding-left:90px}
-  .nexora-heading h2{font-size:75px}.nexora-heading{align-items:flex-start}.visit-link{margin-top:18px;padding:10px 12px;font-size:9px}.nexora-showcase{gap:40px}.dashboard{height:400px;transform:none}.dash-main{padding:18px}.dash-grid>div{height:120px}.dash-panel{height:140px}.dash-chart{height:75px}.team>div{grid-template-columns:1fr 1fr}.team article{border-bottom:1px solid var(--line)}
+  .nexora-heading h2{font-size:75px}.nexora-brand img{width:min(540px,82vw);margin-top:12px}.nexora-heading{align-items:flex-start}.visit-link{margin-top:18px;padding:10px 12px;font-size:9px}.nexora-showcase{gap:40px}.dashboard{height:400px;transform:none}.dash-main{padding:18px}.dash-grid>div{height:120px}.dash-panel{height:140px}.dash-chart{height:75px}.team>div{grid-template-columns:1fr 1fr}.team article{border-bottom:1px solid var(--line)}
   .projects{display:block}.project-card,.project-card:nth-child(n){min-height:330px;margin-bottom:10px}.project-inner{height:330px}.project-meta h3{font-size:30px}
   .beyond-layout{gap:50px}.music-art{height:360px}.vinyl{width:300px;height:300px}.beyond-copy h2{font-size:72px}.skills-layout{gap:40px}.skills h2{font-size:62px}
   .desk-stage{min-height:620px}.code-window{left:20px;top:30px;width:calc(100% - 40px)}.terminal-window{right:20px;bottom:30px;width:calc(100% - 70px)}.desk-note{right:20px;top:430px;width:200px}
@@ -216,7 +218,7 @@
 @media (max-width: 520px) {
   .intro-name{height:140px}.intro p{bottom:18%;padding:0 20px;text-align:center}.hero h1{font-size:64px}.hero-bottom p{font-size:12px}.identity-orb{width:280px;right:-85px}.hero-actions{gap:8px}.text-button{margin-right:12px}
   .about h2{font-size:47px}.journey-card{min-width:245px}.nexora-heading h2{font-size:58px}.nexora-heading{display:block}.nexora-copy h3{font-size:44px}.dashboard{height:340px}.dashboard-body{grid-template-columns:42px 1fr}.dash-main h4{font-size:18px}.dash-grid>div{padding:12px}.dash-panel{height:110px}.dash-chart{height:65px}.team>div{grid-template-columns:1fr}.team article{min-height:110px}.team article h4{margin-top:28px}
-  .beyond-copy h2{font-size:60px}.skills h2{font-size:50px}.skill-cloud span{font-size:9px;padding:9px 11px}.desk-note{display:none}.code-window{height:330px}.terminal-window{width:calc(100% - 40px)}.desk-stage{min-height:610px}.philosophy h2{font-size:43px}.contact h2{font-size:54px}.contact{min-height:820px}.contact footer{flex-wrap:wrap}.footer-mark{font-size:130px}
+  .nexora-brand img{width:88vw}.beyond-copy h2{font-size:60px}.skills h2{font-size:50px}.skill-cloud span{font-size:9px;padding:9px 11px}.desk-note{display:none}.code-window{height:330px}.terminal-window{width:calc(100% - 40px)}.desk-stage{min-height:610px}.philosophy h2{font-size:43px}.contact h2{font-size:54px}.contact{min-height:820px}.contact footer{flex-wrap:wrap}.footer-mark{font-size:130px}
 }
 
 @media (prefers-reduced-motion: reduce) {

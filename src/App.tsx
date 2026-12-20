@@ -227,7 +227,10 @@ function App() {
           <div className="nexora-noise" />
           <div className="section-label light" data-reveal><span>04</span> Founder showcase</div>
           <div className="nexora-heading" data-reveal>
-            <div><small>FOUNDER &amp; CEO</small><h2>NEXORA</h2></div>
+            <div className="nexora-brand">
+              <small>FOUNDER &amp; CEO</small>
+              <img src="/nexora-logo-header.png" alt="Nexora" />
+            </div>
             <a href="https://nexoraedu.live" target="_blank" rel="noreferrer" className="visit-link" data-cursor="VISIT">Visit Nexora <ArrowUpRight /></a>
           </div>
           <div className="nexora-showcase" data-reveal>
