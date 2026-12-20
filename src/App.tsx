@@ -142,7 +142,7 @@ function App() {
 
   useEffect(() => {
     if (!intro) return
-    const timer = window.setTimeout(() => setIntro(false), 3800)
+    const timer = window.setTimeout(() => setIntro(false), 5200)
     return () => window.clearTimeout(timer)
   }, [intro])
 
@@ -203,7 +203,7 @@ function App() {
             <span>01 — 05</span>
             <p>Building ideas. Engineering possibilities. Creating impact.</p>
           </motion.div>
-          <motion.div className="intro-progress" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: 0.2, duration: 3.2, ease: 'linear' }} />
+          <motion.div className="intro-progress" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: 0.2, duration: 5, ease: 'linear' }} />
         </motion.div>
       )}
 
