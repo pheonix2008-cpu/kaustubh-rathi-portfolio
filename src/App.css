@@ -478,11 +478,140 @@
 }
 
 @media (max-width: 520px) {
-  .intro-name{font-size:clamp(42px,13vw,56px);width:94%;line-height:1;letter-spacing:-.025em}.intro-name-line{height:1em}.intro-topline{left:20px;right:20px}.intro-topline span:last-child{display:none}.skip{right:20px}.intro-orb{width:82vw;right:-20vw;top:20%}.intro-caption{left:20px;right:20px;bottom:7%;display:block}.intro-caption p{margin-top:12px;text-align:left;font-size:8px}.intro-coordinate{top:14%;bottom:14%}.hero h1{width:100%;font-size:clamp(54px,17vw,64px);line-height:.9;letter-spacing:-.025em}.hero h1 span:last-child{margin-left:8vw;padding-right:.1em}.hero-bottom p{font-size:13px}.identity-orb{width:280px;right:-85px}.hero-actions{gap:8px}.text-button{margin-right:12px}
-  .hero h1{line-height:1.02;letter-spacing:-.04em}
-  .about h2{font-size:47px}.journey-card{min-width:245px}.nexora-heading h2{font-size:58px}.nexora-heading{display:block}.nexora-copy h3{font-size:44px}.dashboard{height:340px}.dashboard-body{grid-template-columns:42px 1fr}.dash-main h4{font-size:18px}.dash-grid>div{padding:12px}.dash-panel{height:110px}.dash-chart{height:65px}.team>div{grid-template-columns:1fr}.team article{min-height:110px}.team article h4{margin-top:28px}
-  .nexora-brand img{width:88vw}.beyond-copy h2{font-size:60px}.skills h2{font-size:50px}.skill-cloud span{font-size:9px;padding:9px 11px}.desk-note{display:none}.code-window{height:330px}.terminal-window{width:calc(100% - 40px)}.desk-stage{min-height:610px}.philosophy h2{font-size:43px}.contact h2{font-size:54px}.contact{min-height:820px}.contact footer{flex-wrap:wrap}.footer-mark{font-size:130px}
-  .team-grid{grid-template-columns:1fr}.team-card{min-height:175px}.team-card:last-child{grid-column:auto}.team-profile-close{right:12px;top:12px;width:40px;height:40px}.team-profile-top{grid-template-columns:78px 1fr;padding:32px 18px 22px;gap:14px}.team-profile-monogram{width:72px;height:72px;font-size:20px}.team-profile-top h3{font-size:29px}.team-profile-top p{font-size:8px}.team-profile-content{padding:12px 18px 18px}.team-profile-content section{padding:14px 0}.team-profile-content section p{font-size:12px}.team-profile-switcher button{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:8px 5px;font-size:7px}
+  .nav { height:64px; padding-inline:16px }
+  .brand span { width:38px;height:38px }
+  .nav-links { top:64px }
+  .section { padding:92px 16px }
+  .section-label { margin-bottom:44px;font-size:9px }
+
+  .intro-name {
+    width:94%;
+    font-size:clamp(38px,12vw,52px);
+    line-height:1.02;
+    letter-spacing:-.035em;
+  }
+  .intro-name-line { height:1.02em }
+  .intro-topline { left:16px;right:16px;top:20px }
+  .intro-topline span:last-child { display:none }
+  .skip { right:16px;top:54px }
+  .intro-orb { width:72vw;right:-26vw;top:22% }
+  .intro-caption { left:16px;right:16px;bottom:6%;display:block }
+  .intro-caption p { margin-top:10px;text-align:left;font-size:8px;line-height:1.5 }
+  .intro-coordinate { top:12%;bottom:12% }
+
+  .hero {
+    min-height:780px;
+    padding:92px 16px 32px;
+  }
+  .identity-orb { width:250px;right:-92px;top:16% }
+  .orbit-one { width:350px;height:350px;right:-160px;top:10% }
+  .hero h1 {
+    width:100%;
+    margin-top:96px;
+    font-size:clamp(48px,16vw,62px);
+    line-height:1.02;
+    letter-spacing:-.04em;
+  }
+  .hero h1 span:last-child { margin-left:4vw;padding-right:.04em }
+  .hero-bottom {
+    left:16px;
+    right:16px;
+    bottom:30px;
+    width:auto;
+    column-gap:0;
+  }
+  .hero-bottom p { max-width:310px;margin-bottom:18px;font-size:13px;line-height:1.6 }
+  .hero-actions { gap:10px 14px }
+  .primary-button { height:50px;padding-inline:16px }
+  .text-button { min-height:38px }
+
+  .about h2 { font-size:clamp(40px,12vw,52px);line-height:1.06;letter-spacing:-.045em }
+  .about-layout { gap:38px }
+  .about-copy { padding-top:0 }
+  .about-copy p { font-size:15px;line-height:1.72 }
+  .interest-tags { gap:7px }
+  .interest-tags span { padding:8px 10px }
+
+  .journey-track { margin-right:-16px;padding-right:16px }
+  .journey-card { min-width:250px;min-height:390px }
+  .journey-card h3 { line-height:1.12;font-size:23px }
+  .journey-card p { line-height:1.55 }
+
+  .experience-toggle { grid-template-columns:74px minmax(0,1fr) 38px;padding-block:18px }
+  .exp-date { font-size:8px }
+  .exp-title { font-size:19px;line-height:1.15 }
+  .exp-title small { font-size:9px;line-height:1.45 }
+  .exp-plus { width:38px;height:38px }
+  .exp-details { padding-left:74px;padding-right:16px }
+
+  .nexora-heading { margin-bottom:38px }
+  .nexora-heading h2 { font-size:54px }
+  .nexora-brand img { width:92vw;max-width:420px }
+  .nexora-showcase { gap:36px }
+  .nexora-copy h3 { max-width:330px;font-size:38px;line-height:1.06 }
+  .nexora-copy>p:not(.eyebrow) { font-size:14px;line-height:1.75 }
+  .nexora-copy li { font-size:12px;line-height:1.45 }
+  .dashboard { height:360px }
+  .dash-main { padding:14px }
+  .dash-main h4 { font-size:17px;line-height:1.2;margin-bottom:16px }
+  .dash-grid { gap:8px }
+  .dash-grid>div { height:118px;padding:10px }
+  .dash-grid span { margin-top:18px;font-size:9px }
+  .dash-grid strong { font-size:8px }
+  .dash-panel { height:118px;margin-top:8px;padding:12px }
+  .dash-chart { height:72px;padding-top:10px }
+
+  .team { margin-top:76px }
+  .team>p { line-height:1.5 }
+  .team-grid { grid-template-columns:1fr }
+  .team-card { min-height:170px }
+  .team-card:last-child { grid-column:auto }
+  .team-card h4 { font-size:18px;bottom:46px }
+  .team-card p { font-size:11px;line-height:1.5 }
+
+  .projects { gap:12px }
+  .project-card,.project-card:nth-child(n) { min-height:320px;margin-bottom:0 }
+  .project-inner { height:320px }
+  .project-meta { left:18px;right:50px;bottom:20px }
+  .project-meta h3 { max-width:270px;font-size:27px;line-height:1.12 }
+
+  .beyond-layout { gap:42px }
+  .music-art { height:330px }
+  .vinyl { width:280px;height:280px;right:-56px;top:36px }
+  .vinyl div { inset:96px }.vinyl span { inset:132px }
+  .beyond-copy h2 { font-size:52px;line-height:.96 }
+  .beyond-copy>p:last-child { font-size:15px;line-height:1.75 }
+
+  .skills-layout { gap:34px }
+  .skills h2 { font-size:46px;line-height:1.06 }
+  .skill-cloud { justify-content:flex-start }
+  .skill-cloud span { font-size:9px;padding:9px 11px }
+
+  .desk-stage { min-height:590px }
+  .code-window { left:16px;top:22px;width:calc(100% - 32px);height:320px }
+  .code-window pre { margin-top:34px;padding:0 16px;font-size:10px;line-height:2 }
+  .terminal-window { right:16px;bottom:22px;width:calc(100% - 32px);height:210px;padding:16px }
+  .terminal-window p { margin-top:36px;font-size:9px;line-height:1.6 }
+  .desk-note { display:none }
+
+  .philosophy { height:62vh;padding-inline:16px }
+  .philosophy h2 { max-width:330px;font-size:38px;line-height:1.08 }
+
+  .contact { min-height:760px;padding-bottom:110px }
+  .contact-layout { gap:40px }
+  .contact h2 { max-width:360px;font-size:48px;line-height:1.06 }
+  .contact form { gap:16px }
+  .contact input,.contact textarea { font-size:14px }
+  .send-button { height:52px }
+  .contact footer {
+    left:16px;
+    right:16px;
+    bottom:28px;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .contact footer button { margin-left:0 }
+  .footer-mark { display:none }
 }
 
 @media (prefers-reduced-motion: reduce) {
