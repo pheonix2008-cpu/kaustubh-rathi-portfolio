@@ -179,7 +179,7 @@ function App() {
           exit={{ clipPath: 'inset(0 0 100% 0)', transition: { duration: 0.95, ease: [0.76, 0, 0.24, 1] } }}
         >
           <motion.div className="intro-topline" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25 }}>
-            <span>KR / 2026</span><span>Digital Universe</span>
+            <span>KAUSTUBH RATHI / 2026</span><span>Digital Universe</span>
           </motion.div>
           <button className="skip" onClick={() => setIntro(false)} aria-label="Skip introduction">Skip <span /></button>
           <div className="intro-grid" />
@@ -202,7 +202,9 @@ function App() {
             transition={{ delay: 0.9, duration: 3.8, ease: [0.65, 0, 0.35, 1] }}
           />
           <div className="intro-orb" aria-hidden="true">
-            <motion.div className="intro-orb-core" initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 0.15, duration: 1.1, ease: [0.16, 1, 0.3, 1] }}>KR</motion.div>
+            <motion.div className="intro-orb-core" initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 0.15, duration: 1.1, ease: [0.16, 1, 0.3, 1] }}>
+              <span className="intro-orb-crosshair" />
+            </motion.div>
             <motion.div className="intro-orb-ring ring-one" initial={{ scale: 0.4, opacity: 0, rotate: 20 }} animate={{ scale: 1, opacity: 1, rotate: 380 }} transition={{ delay: 0.25, duration: 2.8, ease: 'easeOut' }} />
             <motion.div className="intro-orb-ring ring-two" initial={{ scale: 0.5, opacity: 0, rotate: -30 }} animate={{ scale: 1, opacity: 1, rotate: -390 }} transition={{ delay: 0.35, duration: 3.2, ease: 'easeOut' }} />
           </div>
@@ -230,7 +232,7 @@ function App() {
 
       <header className="nav">
         <button className="brand" onClick={() => scrollTo('#home')} aria-label="Go to home">
-          <span>KR</span><small>Portfolio / 2026</small>
+          <span className="brand-mark" aria-hidden="true"><i /></span><small>Portfolio / 2026</small>
         </button>
         <nav className={menuOpen ? 'nav-links open' : 'nav-links'} aria-label="Main navigation">
           {['About', 'Journey', 'Nexora', 'Work', 'Contact'].map((item) => (
@@ -247,8 +249,8 @@ function App() {
           <div className="hero-grid" />
           <div className="orbit orbit-one"><span /></div>
           <div className="orbit orbit-two"><span /></div>
-          <div className="identity-orb" data-cursor="EXPLORE">
-            <div className="orb-core"><span>KR</span></div>
+          <div className="identity-orb" data-cursor="EXPLORE" aria-hidden="true">
+            <div className="orb-core"><span /></div>
             <div className="orb-ring ring-a" />
             <div className="orb-ring ring-b" />
           </div>
@@ -582,7 +584,6 @@ function App() {
             <a href="https://nexoraedu.live" target="_blank" rel="noreferrer"><ExternalLink /> Nexora</a>
             <button onClick={() => scrollTo('#home')}>Back to top <ArrowUpRight /></button>
           </footer>
-          <div className="footer-mark">KR</div>
         </section>
       </main>
     </>
