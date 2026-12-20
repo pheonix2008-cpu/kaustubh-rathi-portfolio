@@ -142,7 +142,7 @@ function App() {
 
   useEffect(() => {
     if (!intro) return
-    const timer = window.setTimeout(() => setIntro(false), 2600)
+    const timer = window.setTimeout(() => setIntro(false), 3800)
     return () => window.clearTimeout(timer)
   }, [intro])
 
@@ -173,14 +173,37 @@ function App() {
   return (
     <>
       {intro && (
-        <motion.div className="intro" exit={{ opacity: 0 }}>
-          <button className="skip" onClick={() => setIntro(false)} aria-label="Skip introduction">Skip <ArrowDown size={14} /></button>
+        <motion.div
+          className="intro"
+          initial={{ clipPath: 'inset(0 0 0 0)' }}
+          exit={{ clipPath: 'inset(0 0 100% 0)', transition: { duration: 0.95, ease: [0.76, 0, 0.24, 1] } }}
+        >
+          <motion.div className="intro-topline" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25 }}>
+            <span>KR / 2026</span><span>Digital Universe</span>
+          </motion.div>
+          <button className="skip" onClick={() => setIntro(false)} aria-label="Skip introduction">Skip <span /></button>
           <div className="intro-grid" />
-          <div className="intro-name">
-            <motion.span initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}>KAUSTUBH</motion.span>
-            <motion.span initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}>RATHI</motion.span>
+          <div className="intro-orb" aria-hidden="true">
+            <motion.div className="intro-orb-core" initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 0.15, duration: 1.1, ease: [0.16, 1, 0.3, 1] }}>KR</motion.div>
+            <motion.div className="intro-orb-ring ring-one" initial={{ scale: 0.4, opacity: 0, rotate: 20 }} animate={{ scale: 1, opacity: 1, rotate: 380 }} transition={{ delay: 0.25, duration: 2.8, ease: 'easeOut' }} />
+            <motion.div className="intro-orb-ring ring-two" initial={{ scale: 0.5, opacity: 0, rotate: -30 }} animate={{ scale: 1, opacity: 1, rotate: -390 }} transition={{ delay: 0.35, duration: 3.2, ease: 'easeOut' }} />
           </div>
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.35, duration: 0.8 }}>Building ideas. Engineering possibilities. Creating impact.</motion.p>
+          <div className="intro-particles" aria-hidden="true">
+            {Array.from({ length: 22 }).map((_, index) => <i key={index} />)}
+          </div>
+          <div className="intro-name">
+            <div className="intro-name-line">
+              <motion.span initial={{ y: '115%', rotate: 3 }} animate={{ y: 0, rotate: 0 }} transition={{ duration: 1, delay: 0.65, ease: [0.16, 1, 0.3, 1] }}>KAUSTUBH</motion.span>
+            </div>
+            <div className="intro-name-line intro-name-outline">
+              <motion.span initial={{ y: '115%', rotate: -3 }} animate={{ y: 0, rotate: 0 }} transition={{ duration: 1, delay: 0.82, ease: [0.16, 1, 0.3, 1] }}>RATHI</motion.span>
+            </div>
+          </div>
+          <motion.div className="intro-caption" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.45, duration: 0.8 }}>
+            <span>01 — 05</span>
+            <p>Building ideas. Engineering possibilities. Creating impact.</p>
+          </motion.div>
+          <motion.div className="intro-progress" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: 0.2, duration: 3.2, ease: 'linear' }} />
         </motion.div>
       )}
 
