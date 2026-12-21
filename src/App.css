@@ -1,6 +1,7 @@
 .intro { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: radial-gradient(circle at 68% 44%, rgba(89,109,188,.16), transparent 22%), #07080a; overflow: hidden; }
 .intro-grid, .hero-grid, .philosophy-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(circle at center, black, transparent 78%); }
 .intro-name { position: relative; z-index: 4; width: 92%; display: flex; flex-direction: column; align-items: center; font-family: 'Syne', sans-serif; font-size: clamp(58px, 10.5vw, 148px); line-height: .92; letter-spacing: -.04em; text-align: center; pointer-events: none; }
+.intro-logo { position: relative; z-index: 4; width: min(72vw, 680px); max-height: 72vh; aspect-ratio: 1; object-fit: contain; border-radius: 8px; filter: drop-shadow(0 24px 48px rgba(0,0,0,.48)); pointer-events: none; }
 .intro-name-line { width: 100%; height: .92em; overflow: hidden; }
 .intro-name-line span { display: block; }
 .intro-name-outline span { color: transparent; -webkit-text-stroke: 1px rgba(238,240,245,.78); transform-origin: center; }
@@ -31,6 +32,7 @@
 .nav { position: fixed; z-index: 80; top: 0; left: 0; width: 100%; height: 82px; display: flex; align-items: center; justify-content: space-between; padding: 0 4vw; border-bottom: 1px solid rgba(255,255,255,.06); background: rgba(8,9,11,.72); backdrop-filter: blur(16px); }
 .brand { display: flex; align-items: center; gap: 12px; border: 0; background: none; color: white; }
 .brand span { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid var(--line); border-radius: 50%; font-family: 'Syne', sans-serif; font-size: 13px; }
+.brand-logo { width: 46px; height: 46px; object-fit: cover; border: 1px solid var(--line); border-radius: 50%; background: #07080a; }
 .brand-mark { position:relative;overflow:hidden }
 .brand-mark i { position:absolute;width:12px;height:12px;border:1px solid rgba(210,218,255,.78);border-radius:50%;box-shadow:0 0 14px rgba(145,163,255,.32) }
 .brand-mark i::before,.brand-mark i::after { content:'';position:absolute;left:50%;top:50%;background:rgba(210,218,255,.68);transform:translate(-50%,-50%) }
@@ -63,7 +65,9 @@
 .orbit-two span { left: 5%; bottom: 24%; }
 .hero-kicker { position: absolute; right: 4vw; top: 120px; display: flex; align-items: center; gap: 9px; color: #9da3ab; font: 9px 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .08em; }
 .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #80a8ff; box-shadow: 0 0 12px #80a8ff; }
-.hero h1 { position: relative; z-index: 4; margin: 0; width: 72%; font: 600 clamp(76px, 10.2vw, 150px)/.84 'Syne', sans-serif; letter-spacing: -.04em; }
+.hero-name { position: relative; z-index: 4; display: flex; align-items: center; gap: clamp(18px, 2.5vw, 36px); width: 72%; }
+.hero-name-logo { width: clamp(128px, 15vw, 220px); height: clamp(128px, 15vw, 220px); flex: 0 0 auto; object-fit: contain; border-radius: 12px; filter: drop-shadow(0 18px 36px rgba(0,0,0,.38)); }
+.hero h1 { margin: 0; width: auto; font: 600 clamp(76px, 10.2vw, 150px)/.84 'Syne', sans-serif; letter-spacing: -.04em; }
 .hero h1 span { display: block; }
 .hero h1 span:last-child { margin-left: 7vw; padding-right:.08em; color: transparent; -webkit-text-stroke: 1px rgba(244,244,239,.7); }
 .hero-bottom { position: absolute; z-index: 5; left: 4vw; bottom: 48px; display: grid; grid-template-columns: 1fr 1fr; width: 58%; column-gap: 40px; }
@@ -410,6 +414,10 @@
 }
 
 .hero h1,
+.intro-name,
+.brand span,
+.orb-core span,
+.dash-main h4,
 .about h2,
 .journey-card h3,
 .exp-title,
@@ -422,8 +430,9 @@
 .skills h2,
 .philosophy h2,
 .contact h2 {
-  font-family: 'Manrope', sans-serif;
-  letter-spacing: -.055em;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -.045em;
   font-kerning: normal;
   font-feature-settings: 'liga' 1, 'kern' 1;
   text-rendering: optimizeLegibility;
@@ -448,6 +457,9 @@
 .philosophy h2 em,
 .contact h2 em {
   display: inline-block;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
   padding-inline: .02em;
   line-height: 1.08;
   margin-block: -.04em;
@@ -459,6 +471,8 @@
 
 @media (max-width: 900px) {
   .custom-cursor { display:none }
+  .hero-name { width:100%; gap:18px }
+  .hero-name-logo { width:clamp(105px,18vw,150px); height:clamp(105px,18vw,150px) }
   .nav { height:68px }.brand small{display:none}.menu-button{display:block}.nav-links{position:absolute;left:0;right:0;top:68px;display:none;flex-direction:column;padding:28px 4vw;background:#0b0c0f;border-bottom:1px solid var(--line)}
   .nav-links.open{display:flex}.nav-links button{text-align:left;font-size:13px;padding:8px 0}
   .section{padding:82px 20px}.section-label{margin-bottom:42px}
@@ -480,10 +494,12 @@
 @media (max-width: 520px) {
   .nav { height:64px; padding-inline:16px }
   .brand span { width:38px;height:38px }
+  .brand-logo { width:40px;height:40px }
   .nav-links { top:64px }
   .section { padding:92px 16px }
   .section-label { margin-bottom:44px;font-size:9px }
 
+  .intro-logo { width:min(82vw,380px); max-height:58vh }
   .intro-name {
     width:94%;
     font-size:clamp(38px,12vw,52px);
@@ -505,9 +521,11 @@
   }
   .identity-orb { width:250px;right:-92px;top:16% }
   .orbit-one { width:350px;height:350px;right:-160px;top:10% }
+  .hero-name { align-items:flex-start; margin-top:96px; gap:10px }
+  .hero-name-logo { width:82px;height:82px;margin-top:2px;border-radius:8px }
   .hero h1 {
     width:100%;
-    margin-top:96px;
+    margin-top:0;
     font-size:clamp(48px,16vw,62px);
     line-height:1.02;
     letter-spacing:-.04em;

@@ -211,14 +211,14 @@ function App() {
           <div className="intro-particles" aria-hidden="true">
             {Array.from({ length: 22 }).map((_, index) => <i key={index} />)}
           </div>
-          <div className="intro-name">
-            <div className="intro-name-line">
-              <motion.span initial={{ y: '115%', rotate: 3 }} animate={{ y: 0, rotate: 0 }} transition={{ duration: 1, delay: 0.65, ease: [0.16, 1, 0.3, 1] }}>KAUSTUBH</motion.span>
-            </div>
-            <div className="intro-name-line intro-name-outline">
-              <motion.span initial={{ y: '115%', rotate: -3 }} animate={{ y: 0, rotate: 0 }} transition={{ duration: 1, delay: 0.82, ease: [0.16, 1, 0.3, 1] }}>RATHI</motion.span>
-            </div>
-          </div>
+          <motion.img
+            className="intro-logo"
+            src="/kaustubh-rathi-logo.png"
+            alt="Kaustubh Rathi logo"
+            initial={{ scale: 0.82, opacity: 0, rotate: -4 }}
+            animate={{ scale: 1, opacity: 1, rotate: 0 }}
+            transition={{ duration: 1.2, delay: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          />
           <motion.div className="intro-caption" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.45, duration: 0.8 }}>
             <span>01 — 05</span>
             <p>Building ideas. Engineering possibilities. Creating impact.</p>
@@ -232,7 +232,7 @@ function App() {
 
       <header className="nav">
         <button className="brand" onClick={() => scrollTo('#home')} aria-label="Go to home">
-          <span className="brand-mark" aria-hidden="true"><i /></span><small>Portfolio / 2026</small>
+          <img className="brand-logo" src="/kaustubh-rathi-logo.png" alt="" /><small>Portfolio / 2026</small>
         </button>
         <nav className={menuOpen ? 'nav-links open' : 'nav-links'} aria-label="Main navigation">
           {['About', 'Journey', 'Nexora', 'Work', 'Contact'].map((item) => (
@@ -257,9 +257,10 @@ function App() {
           <motion.div className="hero-kicker" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.7 }}>
             <span className="status-dot" /> Available for meaningful work
           </motion.div>
-          <motion.h1 initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.82, duration: 1, ease: [0.16, 1, 0.3, 1] }}>
-            <span>KAUSTUBH</span><span>RATHI</span>
-          </motion.h1>
+          <motion.div className="hero-name" initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.82, duration: 1, ease: [0.16, 1, 0.3, 1] }}>
+            <img className="hero-name-logo" src="/kaustubh-rathi-logo.png" alt="Kaustubh Rathi logo" />
+            <h1><span>KAUSTUBH</span><span>RATHI</span></h1>
+          </motion.div>
           <motion.div className="hero-bottom" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 3.15, duration: 0.8 }}>
             <p>Computer Science Student. Builder. Founder. Future-focused Engineer.</p>
             <p className="statement">Exploring the intersection of technology, intelligence, and innovation.</p>
